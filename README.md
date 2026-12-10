@@ -4,7 +4,7 @@
 
 A PIC24-based LCR meter developed for the **EE3951W Junior Design Project**, combining a custom analog signal chain, embedded measurement firmware, a round touch LCD, and a printed enclosure.
 
-This repository includes firmware, print artifacts, project documentation, and a website with an illustrative assembled-meter render and an interactive STL/G-code viewer. The original firmware and print files are preserved byte-for-byte.
+This repository includes firmware, print artifacts, project documentation, and a website with an illustrative assembled-meter render and an interactive STL/G-code viewer.
 
 ## Project contents
 
@@ -26,8 +26,6 @@ This repository includes firmware, print artifacts, project documentation, and a
 - Impedance calculation in the supplied source: `Z = DIFF_GAIN * RS_OHMS * (V_DUT_phasor / V_I_phasor)`.
 - User controls: tap for series/parallel; hold for two seconds with open or short leads to calibrate.
 
-These are descriptions of the supplied source, not newly verified performance claims. Measurement accuracy, range, and repeatability require recorded bench results.
-
 ## Firmware
 
 See [firmware setup](docs/firmware.md). Build **one** supplied `main.c` at a time in an MPLAB X project targeting PIC24FJ64GA002 with XC16. Do not add both versions to the same build.
@@ -36,9 +34,9 @@ The provided files do not include an MPLAB project, linker/build configuration, 
 
 ## Enclosure and 3D view
 
-See [enclosure notes](docs/enclosure.md). The upload contains **the lid and retainer only**, in print layout. It does not contain the enclosure base or editable Fusion source.
+See [enclosure notes](docs/enclosure.md).
 
-The larger part's mesh envelope is **60.84 × 75.23 × 5.50 mm**; the smaller part's is **55.00 × 38.535 × 1.60 mm**. STL is unitless; mm is inferred from the matching slicer profile. These final supplied dimensions replace earlier provisional enclosure plans.
+The larger part's mesh envelope is **60.84 × 75.23 × 5.50 mm**; the smaller part's is **55.00 × 38.535 × 1.60 mm**.
 
 Print settings recorded in the G-code: Prusa MK3S, PLA, 0.4 mm nozzle, 0.20 mm layers, 20% infill, two perimeters, 215 °C nozzle and 60 °C bed. Estimated normal-mode time: 50m 59s. Re-slice for other printers/materials.
 
@@ -61,11 +59,3 @@ The checked-in GitHub Pages workflow builds `site/dist`. After pushing, choose *
 ## Credits and licensing
 
 **Project team:** Ishaan Mehta, Ishaan Goyal, Mohamed Elbahrawy, and Pops Anim.
-
-Website organization and the artifact viewer were prepared with Codex assistance. The assembled-meter hero image is an AI-generated concept illustration based on the supplied lid geometry. Its base, socket detail, and example reading are illustrative rather than an exact CAD reconstruction or measured result.
-
-A redistribution license has not yet been selected and requires team agreement.
-
-## Validation status
-
-Original input hashes and geometry/toolpath metadata are recorded in [artifact-manifest.json](docs/artifact-manifest.json). Asset conversion, JavaScript syntax, local link targets, and viewer event handlers can be checked locally. No browser-rendered QA, firmware compilation, print execution, physical fit check, or electrical accuracy test is implied.
