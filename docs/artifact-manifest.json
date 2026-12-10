@@ -1,0 +1,124 @@
+{
+  "stl": {
+    "triangles": 2924,
+    "components": [
+      {
+        "name": "Part 1",
+        "triangles": 1854,
+        "bounds": [
+          [
+            -2.5,
+            58.34000015258789
+          ],
+          [
+            -2.5,
+            72.7300033569336
+          ],
+          [
+            0.0,
+            5.5
+          ]
+        ],
+        "size": [
+          60.84,
+          75.23,
+          5.5
+        ]
+      },
+      {
+        "name": "Part 2",
+        "triangles": 1070,
+        "bounds": [
+          [
+            67.5,
+            122.5
+          ],
+          [
+            15.0,
+            53.53542709350586
+          ],
+          [
+            0.0,
+            1.600000023841858
+          ]
+        ],
+        "size": [
+          55.0,
+          38.535,
+          1.6
+        ]
+      }
+    ],
+    "bounds": [
+      [
+        -2.5,
+        122.5
+      ],
+      [
+        -2.5,
+        72.7300033569336
+      ],
+      [
+        0.0,
+        5.5
+      ]
+    ]
+  },
+  "gcode": {
+    "bounds": [
+      [
+        60.123,
+        189.877
+      ],
+      [
+        65.008,
+        144.992
+      ],
+      [
+        0.2,
+        5.4
+      ]
+    ],
+    "segments": 24120,
+    "settings": {
+      "printer_model": "MK3S",
+      "filament_type": "PLA",
+      "nozzle_diameter": "0.4",
+      "layer_height": "0.2",
+      "first_layer_height": "0.2",
+      "fill_density": "20%",
+      "perimeters": "2",
+      "bed_temperature": "60",
+      "temperature": "215",
+      "estimated_time": "50m 59s"
+    },
+    "unsupported": []
+  },
+  "layer_count": 27,
+  "source_files": [
+    {
+      "original_name": "main.c",
+      "repository_path": "firmware/test/main.c",
+      "sha256": "e886940d07f2c326106f2eac61170ad41a462bc7882f357f71f7c7e393052306",
+      "size_bytes": 38921
+    },
+    {
+      "original_name": "main (1).c",
+      "repository_path": "firmware/lcd-meter/main.c",
+      "sha256": "4040d9259a5472ca6d8ffe3f27f532def5398e9e23f213c019ca1f6345afe01d",
+      "size_bytes": 42209
+    },
+    {
+      "original_name": "LCR_v4_lid_and_retainer.stl",
+      "repository_path": "enclosure/LCR_v4_lid_and_retainer.stl",
+      "sha256": "c6e0678d805c19d17ee8172ec3845dbfd58e88bb6994fe449e8a5c0699e5992f",
+      "size_bytes": 146284
+    },
+    {
+      "original_name": "LCR_v4_lid_and_retainer_MK3S_PLA.gcode",
+      "repository_path": "enclosure/LCR_v4_lid_and_retainer_MK3S_PLA.gcode",
+      "sha256": "a94b9265f2c4e4eb065205a419bccf81e1c0452b1c677f533c237f468d20f710",
+      "size_bytes": 959399
+    }
+  ]
+}

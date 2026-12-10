@@ -1,0 +1,9 @@
+<section id="lcr-inspector" aria-label="Interactive lid and retainer model">
+  <div class="viz-controls">
+    <label class="form-label">View <select class="form-select" data-view><option value="mesh">Lid + retainer</option><option value="part0">Lid</option><option value="part1">Retainer</option><option value="toolpath">G-code layers</option></select></label>
+    <button class="btn" data-camera="iso">Isometric</button><button class="btn" data-camera="top">Top</button><button class="btn" data-camera="bottom">Underside</button><button class="btn" data-camera="in" aria-label="Zoom in">Zoom in</button><button class="btn" data-camera="out" aria-label="Zoom out">Zoom out</button>
+  </div>
+  <canvas role="img" aria-label="Rotatable 3D model reconstructed from the supplied STL, or extrusion paths from G-code" style="touch-action:none;display:block">Interactive 3D model. Use the view and camera controls to inspect the parts.</canvas>
+  <label class="form-label" data-layer-wrap hidden><span data-layer-label></span><input class="form-range" data-layer type="range" min="0" aria-label="Print layer"></label>
+  <div class="text-small" data-note aria-live="polite"></div>
+</section>
