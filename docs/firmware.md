@@ -17,7 +17,7 @@ The user described the second file as the LCD work. Its contents also implement 
 4. Clean and build. Resolve device/configuration-bit compatibility against your installed target support, without silently changing the original archived sources.
 5. Program and verify on the actual assembled board. Record display/touch bring-up before attempting electrical measurements.
 
-For the integrated meter source, enter the measured R11 resistance into `RS_OHMS` in a working copy. Review `DIFF_GAIN`, display orientation, touch orientation, and phase trim against the assembled hardware. Do not interpret source constants as measured calibration results.
+For the integrated meter source, enter the measured R11 resistance into `RS_OHMS` in a working copy. Review `DIFF_GAIN`, display orientation, touch orientation, and phase trim against the assembled hardware.
 
 ## Pin mapping in the integrated source
 
@@ -40,5 +40,3 @@ For the integrated meter source, enter the measured R11 resistance into `RS_OHMS
 ## Intended controls and compensation
 
 Tap switches series/parallel models. Hold for two seconds with shorted leads for short calibration; hold with open leads for open calibration. Integrated-source compensation uses `Zc = Zm - Zs`, `Yo = 1/(Zo-Zs)`, and `Zdut = Zc/(1-Zc*Yo)`. Flash persistence is enabled by `SAVE_CAL_TO_FLASH = 1`; verify actual persistence and link-map placement on hardware.
-
-Compilation, interrupt timing, flash writes, accuracy and measurement range have not been independently validated here. Preserve known-component measurements and test conditions as evidence before documenting performance.

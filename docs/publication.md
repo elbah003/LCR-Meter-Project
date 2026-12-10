@@ -1,20 +1,25 @@
-# Repository and website publication
+# Website
 
-Our project repository is https://github.com/elbah003/LCR-Meter-Project. The website source is in `site/`; the GitHub Pages workflow builds and deploys `site/dist`.
+[Live website](https://elbah003.github.io/LCR-Meter-Project/) · [Repository](https://github.com/elbah003/LCR-Meter-Project)
 
-1. Clone the project repository for further work:
+The site publishes automatically when changes are pushed to `main`. The source is in `site/`.
 
-```sh
-git clone https://github.com/elbah003/LCR-Meter-Project.git
-cd LCR-Meter-Project
-```
-
-2. For subsequent local commits:
+## Update
 
 ```sh
+git add .
+git commit -m "Update project website"
 git push origin main
 ```
 
-3. For GitHub Pages, open **Settings → Pages → Build and deployment → Source → GitHub Actions**. The included workflow builds and deploys the static site. The website uses relative asset/download links so it works below a repository subpath.
-4. Add an enclosure base STL and editable CAD if the team wants the repository to reproduce the complete enclosure.
-After a successful Pages deployment, the project website is expected at `https://elbah003.github.io/LCR-Meter-Project/`.
+Deployment progress appears in the repository’s **Actions** tab. Pages uses **Settings → Pages → Source: GitHub Actions**.
+
+## Local preview
+
+```sh
+python3 tools/prepare_assets.py
+python3 tools/build_site.py
+python3 -m http.server 8000 --directory site/dist
+```
+
+Open `http://localhost:8000` in Chrome.

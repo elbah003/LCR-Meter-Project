@@ -1,46 +1,39 @@
 # LCR Meter
 
-[Project repository](https://github.com/elbah003/LCR-Meter-Project) · [Website setup](docs/publication.md)
+**EE3951W Junior Design Project**
 
-A PIC24-based LCR meter developed for the **EE3951W Junior Design Project**, combining a custom analog signal chain, embedded measurement firmware, a round touch LCD, and a printed enclosure.
+[Live website](https://elbah003.github.io/LCR-Meter-Project/) · [Website setup](docs/publication.md)
 
-This repository includes firmware, print artifacts, project documentation, and a website featuring an interactive 3D viewer of the original lid and retainer, with STL rotation, zoom, and G-code layer inspection.
+A compact meter for resistance, inductance, and capacitance, built with a custom circuit, a PIC24 microcontroller, and a round touch display.
 
-## Project contents
+## Team
 
-| Location | Purpose |
+Ishaan Mehta · Ishaan Goyal · Mohamed Elbahrawy · Pops Anim
+
+## Hardware
+
+- PIC24FJ64GA002 microcontroller
+- 1.28-inch, 240 × 240 round touch LCD
+- 1 kHz test signal
+- Touch controls for series/parallel mode and open/short calibration
+
+## Project files
+
+| Location | Contents |
 | --- | --- |
-| `firmware/test/main.c` | Original `main.c`; defaults to display/touch bring-up through `APP_LCD_TEST` |
-| `firmware/lcd-meter/main.c` | Original `main (1).c`; integrated LCD, touch, measurement, and calibration firmware |
-| `enclosure/` | Original revision 4 lid/retainer STL and MK3S PLA G-code |
-| `docs/` | Build instructions, artifact dimensions, checksums, and publication checklist |
-| `site/` | Static website source and dependency-free interactive 3D viewer |
-| `tools/` | Standard-library Python asset conversion and site build scripts |
+| `firmware/test/main.c` | Test program, originally `main.c` |
+| `firmware/lcd-meter/main.c` | LCD and meter program, originally `main (1).c` |
+| `enclosure/` | Full enclosure project, STL models, and MK3S PLA print files |
+| `site/` | Website and interactive 3D viewers |
+| `docs/` | [Firmware setup](docs/firmware.md) and [enclosure details](docs/enclosure.md) |
 
-## Hardware and measurement approach
+## 3D model
 
-- MCU: PIC24FJ64GA002, configured for an 8 MHz primary crystal with PLL and a 16 MHz instruction clock.
-- Display: Waveshare 1.28-inch round LCD, GC9A01 controller, 240 × 240 pixels, SPI.
-- Touch: CST816S, I2C address `0x15`.
-- Meter firmware: 1 kHz stimulus, 64 kHz PWM, alternating DUT/current ADC sampling, synchronous sine/cosine accumulation over 64 stimulus cycles.
-- Impedance calculation in the supplied source: `Z = DIFF_GAIN * RS_OHMS * (V_DUT_phasor / V_I_phasor)`.
-- User controls: tap for series/parallel; hold for two seconds with open or short leads to calibrate.
+The website shows the assembled enclosure with an LCD preview. Drag to rotate and scroll to zoom. Outside dimensions: **60.84 × 75.23 × 37.64 mm**.
 
-## Firmware
+A separate part viewer shows the lid, retainer, and print layers. The full enclosure and revision 4 lid files are available to download.
 
-See [firmware setup](docs/firmware.md). Build **one** supplied `main.c` at a time in an MPLAB X project targeting PIC24FJ64GA002 with XC16. Do not add both versions to the same build.
-
-## Enclosure and 3D view
-
-See [enclosure notes](docs/enclosure.md).
-
-The larger part's mesh envelope is **60.84 × 75.23 × 5.50 mm**; the smaller part's is **55.00 × 38.535 × 1.60 mm**.
-
-Print settings recorded in the G-code: Prusa MK3S, PLA, 0.4 mm nozzle, 0.20 mm layers, 20% infill, two perimeters, 215 °C nozzle and 60 °C bed. Estimated normal-mode time: 50m 59s. Re-slice for other printers/materials.
-
-## Website and local preview
-
-Requires Python 3. No npm installation, external 3D library, or build framework is required.
+## Run the website locally
 
 ```sh
 python3 tools/prepare_assets.py
@@ -48,12 +41,8 @@ python3 tools/build_site.py
 python3 -m http.server 8000 --directory site/dist
 ```
 
-Open `http://localhost:8000` for the showcase or `http://localhost:8000/viewer.html` for the standalone viewer. The standalone viewer also opens directly from disk and embeds all geometry. Only the showcase fonts use an optional external service; system font fallbacks are provided.
+Open `http://localhost:8000` in Chrome. Updates pushed to `main` publish automatically to GitHub Pages.
 
-The viewer supports orbit, zoom, top/underside views, individual part selection, and G-code layer inspection. Toolpaths include positive-extrusion linear moves after the first layer marker, excluding travel, homing, and the initial purge line. It handles absolute/relative XYZ and E modes and G92 resets. It visualizes movement without sending commands to a printer.
+## Build the firmware
 
-The checked-in GitHub Pages workflow builds `site/dist`. After pushing, choose **Settings → Pages → Source: GitHub Actions** to enable it. See [publication checklist](docs/publication.md).
-
-## Credits and licensing
-
-**Project team:** Ishaan Mehta, Ishaan Goyal, Mohamed Elbahrawy, and Pops Anim.
+Use MPLAB X and XC16 for PIC24FJ64GA002. Build one `main.c` version at a time. See [firmware setup](docs/firmware.md) for connections and calibration.
