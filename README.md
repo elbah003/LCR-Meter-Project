@@ -4,7 +4,7 @@
 
 A PIC24-based LCR meter developed for the **EE3951W Junior Design Project**, combining a custom analog signal chain, embedded measurement firmware, a round touch LCD, and a printed enclosure.
 
-This repository includes firmware, print artifacts, project documentation, and a website with an illustrative assembled-meter render and an interactive STL/G-code viewer.
+This repository includes firmware, print artifacts, project documentation, and a website featuring an interactive 3D viewer of the original lid and retainer, with STL rotation, zoom, and G-code layer inspection.
 
 ## Project contents
 

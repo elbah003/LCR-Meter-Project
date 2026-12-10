@@ -3,7 +3,7 @@ function mountLCRViewer(root, data) {
   const canvas=root.querySelector('canvas'), ctx=canvas.getContext('2d');
   const select=root.querySelector('[data-view]'), slider=root.querySelector('[data-layer]');
   const note=root.querySelector('[data-note]'), layerLabel=root.querySelector('[data-layer-label]');
-  const state={yaw:-0.4,pitch:0.95,zoom:1,view:'mesh',layer:data.gcode.layers.length-1};
+  const state={yaw:-0.4,pitch:0.95,zoom:1,view:root.dataset.initialView||'mesh',layer:data.gcode.layers.length-1};
   function decode(s){const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return new Float32Array(bytes.buffer);}
   const parts=data.parts.map(p=>({...p,v:decode(p.positions)}));
   const paths=decode(data.gcode.positions);
@@ -59,9 +59,9 @@ function mountLCRViewer(root, data) {
     root.querySelector('[data-layer-wrap]').hidden=!isPath;
     layerLabel.textContent=`Layer ${state.layer+1} / ${data.gcode.layers.length}`;
   }
-  function size(){width=root.clientWidth;height=Math.min(520,Math.max(300,width*.62));const dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width='100%';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);render();}
+  function size(){width=root.clientWidth;height=root.dataset.presentation==='hero'?Math.max(160,root.clientHeight-root.querySelector('.viz-controls').offsetHeight-note.offsetHeight-root.querySelector('[data-layer-wrap]').offsetHeight-40):Math.min(520,Math.max(300,width*.62));const dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width='100%';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);render();}
   function persist(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{view:state.view,layer:state.layer+1},privateContent:{...state}}).catch(()=>{});}
-  select.addEventListener('change',()=>{state.view=select.value;state.zoom=1;render();persist();});
+  select.addEventListener('change',()=>{state.view=select.value;state.zoom=1;render();size();persist();});
   slider.max=data.gcode.layers.length-1;slider.value=state.layer;
   slider.addEventListener('input',()=>{state.layer=+slider.value;render();});slider.addEventListener('change',persist);
   canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
@@ -78,6 +78,7 @@ function mountLCRViewer(root, data) {
     render();persist();
   }));
   function restore(saved){if(!saved)return;const p=saved.privateContent;if(p&&['mesh','part0','part1','toolpath'].includes(p.view)){Object.assign(state,p);state.layer=Math.max(0,Math.min(data.gcode.layers.length-1,state.layer));select.value=state.view;slider.value=state.layer;}render();}
+  select.value=state.view;
   restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
   new ResizeObserver(size).observe(root);new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
   size();

@@ -33,3 +33,9 @@ Optional private-host publication remains pending approval. GitHub repository an
 
 - Added Pops Anim to the website team section, footer, and repository credits.
 - Rewrote the README introduction and credits in concise professional prose without first-person plural wording.
+
+## Interactive hero revision
+
+- Replaced the static hero illustration with a responsive interactive viewer of the original STL parts.
+- The hero opens on the lid; part selection and G-code layer inspection remain available.
+- Existing GitHub README edits were retained before updating the viewer description.
