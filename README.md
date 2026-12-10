@@ -2,9 +2,9 @@
 
 [Project repository](https://github.com/elbah003/LCR-Meter-Project) · [Website setup](docs/publication.md)
 
-We are **Ishaan Mehta, Ishaan Goyal, and Mohamed Elbahrawy**. We built a PIC24-based LCR meter with a round touch LCD and a custom printed enclosure for our **EE3951W Junior Design Project**.
+A PIC24-based LCR meter developed for the **EE3951W Junior Design Project**, combining a custom analog signal chain, embedded measurement firmware, a round touch LCD, and a printed enclosure.
 
-We bring our analog hardware, embedded measurement firmware, display, and mechanical design together in this project. Our website tells the story of the complete instrument and includes an illustrative assembled-meter render. We also provide an interactive viewer of our actual STL and G-code extrusion layers. We preserve our supplied firmware and print artifacts byte-for-byte.
+This repository includes firmware, print artifacts, project documentation, and a website with an illustrative assembled-meter render and an interactive STL/G-code viewer. The original firmware and print files are preserved byte-for-byte.
 
 ## Project contents
 
@@ -60,7 +60,11 @@ The checked-in GitHub Pages workflow builds `site/dist`. After pushing, choose *
 
 ## Credits and licensing
 
-Our team is **Ishaan Mehta, Ishaan Goyal, and Mohamed Elbahrawy**. We completed our firmware and enclosure work as part of this project. We prepared the website organization and artifact viewer with Codex assistance. Our assembled-meter hero image is an AI-generated product illustration based on our lid geometry; its base, socket detail, and example display reading are illustrative, not an exact reconstruction of complete CAD or a measured result. We preserve the original firmware and print files unchanged. We have not selected a redistribution license; we will agree on one as a team before adding it.
+**Project team:** Ishaan Mehta, Ishaan Goyal, Mohamed Elbahrawy, and Pops Anim.
+
+Website organization and the artifact viewer were prepared with Codex assistance. The assembled-meter hero image is an AI-generated concept illustration based on the supplied lid geometry. Its base, socket detail, and example reading are illustrative rather than an exact CAD reconstruction or measured result.
+
+A redistribution license has not yet been selected and requires team agreement.
 
 ## Validation status
 

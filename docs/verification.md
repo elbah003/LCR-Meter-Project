@@ -28,3 +28,8 @@ Optional private-host publication remains pending approval. GitHub repository an
 - Replaced repetitive first-person prose with concise technical copy and section labels.
 - Added links to the selected GitHub repository.
 - Team names retained in the team section and footer.
+
+## Team and README revision
+
+- Added Pops Anim to the website team section, footer, and repository credits.
+- Rewrote the README introduction and credits in concise professional prose without first-person plural wording.
