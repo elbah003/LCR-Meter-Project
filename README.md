@@ -30,8 +30,6 @@ This repository includes firmware, print artifacts, project documentation, and a
 
 See [firmware setup](docs/firmware.md). Build **one** supplied `main.c` at a time in an MPLAB X project targeting PIC24FJ64GA002 with XC16. Do not add both versions to the same build.
 
-The provided files do not include an MPLAB project, linker/build configuration, or programmed HEX file. Firmware compilation and on-device operation were not verified during repository preparation.
-
 ## Enclosure and 3D view
 
 See [enclosure notes](docs/enclosure.md).
