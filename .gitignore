@@ -10,3 +10,4 @@ nbproject/private/
 *.hex
 *.map
 *.o
+site/assets/parts-data.json

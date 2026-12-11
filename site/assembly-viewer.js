@@ -27,24 +27,26 @@ function mountAssemblyViewer(root, data) {
   }
   const meshes=data.parts.map(p=>{const bytes=Uint8Array.from(atob(p.positions),c=>c.charCodeAt(0));return mesh(new Float32Array(bytes.buffer),p.color);});
   // The LCD sits below the lid's round opening. Depth testing handles occlusion.
-  const [x,y,z]=data.lcd.center,r=data.lcd.radius;
-  const backing=[];
-  for(let i=0;i<96;i++){
-    const a=i*Math.PI/48,b=(i+1)*Math.PI/48,p=[x+r*Math.cos(a),y+r*Math.sin(a)],q=[x+r*Math.cos(b),y+r*Math.sin(b)];
-    backing.push(x,y,z-.16,...p,z-.16,...q,z-.16,...p,z-.16,...q,z-.16,...q,z,...p,z-.16,...q,z,...p,z);
+  if(data.lcd){
+    const [x,y,z]=data.lcd.center,r=data.lcd.radius;
+    const backing=[];
+    for(let i=0;i<96;i++){
+      const a=i*Math.PI/48,b=(i+1)*Math.PI/48,p=[x+r*Math.cos(a),y+r*Math.sin(a)],q=[x+r*Math.cos(b),y+r*Math.sin(b)];
+      backing.push(x,y,z-.16,...p,z-.16,...q,z-.16,...p,z-.16,...q,z-.16,...q,z,...p,z-.16,...q,z,...p,z);
+    }
+    meshes.push(mesh(backing,[.025,.04,.045]));
+    meshes.push(mesh([x-r,y-r,z,x+r,y-r,z,x+r,y+r,z,x-r,y-r,z,x+r,y+r,z,x-r,y+r,z],[1,1,1],[0,0,1,0,1,1,0,0,1,1,0,1]));
+    const display=document.createElement('canvas');display.width=display.height=512;
+    const ctx=display.getContext('2d');ctx.beginPath();ctx.arc(256,256,254,0,2*Math.PI);ctx.clip();
+    const glass=ctx.createLinearGradient(0,0,512,512);glass.addColorStop(0,'#173238');glass.addColorStop(.5,'#07161b');glass.addColorStop(1,'#02090d');ctx.fillStyle=glass;ctx.fillRect(0,0,512,512);
+    ctx.textAlign='center';ctx.fillStyle='#65e6d4';ctx.font='500 34px system-ui';ctx.fillText('LCR METER',256,134);
+    ctx.strokeStyle='#287a79';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(116,158);ctx.lineTo(396,158);ctx.stroke();
+    ctx.fillStyle='#a7c9cb';ctx.font='26px system-ui';ctx.fillText('R · L · C',256,214);
+    ctx.fillStyle='#f1fbfa';ctx.font='600 68px system-ui';ctx.fillText('READY',256,299);
+    ctx.fillStyle='#65e6d4';ctx.font='24px system-ui';ctx.fillText('1 kHz  ·  SERIES',256,365);
+    const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,display);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(uniforms.uTexture,0);
   }
-  meshes.push(mesh(backing,[.025,.04,.045]));
-  meshes.push(mesh([x-r,y-r,z,x+r,y-r,z,x+r,y+r,z,x-r,y-r,z,x+r,y+r,z,x-r,y+r,z],[1,1,1],[0,0,1,0,1,1,0,0,1,1,0,1]));
-  const display=document.createElement('canvas');display.width=display.height=512;
-  const ctx=display.getContext('2d');ctx.beginPath();ctx.arc(256,256,254,0,2*Math.PI);ctx.clip();
-  const glass=ctx.createLinearGradient(0,0,512,512);glass.addColorStop(0,'#173238');glass.addColorStop(.5,'#07161b');glass.addColorStop(1,'#02090d');ctx.fillStyle=glass;ctx.fillRect(0,0,512,512);
-  ctx.textAlign='center';ctx.fillStyle='#65e6d4';ctx.font='500 34px system-ui';ctx.fillText('LCR METER',256,134);
-  ctx.strokeStyle='#287a79';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(116,158);ctx.lineTo(396,158);ctx.stroke();
-  ctx.fillStyle='#a7c9cb';ctx.font='26px system-ui';ctx.fillText('R · L · C',256,214);
-  ctx.fillStyle='#f1fbfa';ctx.font='600 68px system-ui';ctx.fillText('READY',256,299);
-  ctx.fillStyle='#65e6d4';ctx.font='24px system-ui';ctx.fillText('1 kHz  ·  SERIES',256,365);
-  const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,display);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(uniforms.uTexture,0);
   const center=data.bounds.map(([lo,hi])=>(lo+hi)/2),extent=Math.hypot(...data.bounds.map(([lo,hi])=>hi-lo));
   gl.uniform3fv(uniforms.uCenter,center);
   let yaw=-.45,pitch=.78,zoom=1.15,width=600,height=400,drag=null;

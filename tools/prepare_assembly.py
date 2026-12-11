@@ -27,6 +27,15 @@ def bounds(values):
 def pack(values):
     return base64.b64encode(struct.pack('<%df' % len(values), *values)).decode()
 
+# Keep all three source parts in their separate print positions for inspection.
+part_colors = {'base': [0.16, 0.40, 0.35], 'lid': [0.32, 0.43, 0.46], 'retainer': [0.69, 0.42, 0.21]}
+print_parts = [dict(name=name.title(), positions=pack(values), bounds=bounds(values),
+                    color=part_colors[name], triangles=len(values)//9)
+               for name, values in meshes.items()]
+print_values = [v for values in meshes.values() for v in values]
+(ROOT / 'site/assets/parts-data.json').write_text(json.dumps(
+    dict(parts=print_parts, bounds=bounds(print_values), units='mm'), separators=(',', ':')))
+
 base_box = bounds(meshes['base'])
 base_center = [(lo + hi) / 2 for lo, hi in base_box[:2]]
 base_height = base_box[2][1] - base_box[2][0]

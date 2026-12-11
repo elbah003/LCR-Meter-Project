@@ -31,7 +31,7 @@ Ishaan Mehta · Ishaan Goyal · Mohamed Elbahrawy · Pops Anim
 
 The website shows the assembled enclosure with an LCD preview. Drag to rotate and scroll to zoom. Outside dimensions: **60.84 × 75.23 × 37.64 mm**.
 
-A separate part viewer shows the lid, retainer, and print layers. The full enclosure and revision 4 lid files are available to download.
+A separate part viewer shows the enclosure base, lid, and retainer. The full enclosure and revision 4 lid files are available to download.
 
 ## Run the website locally
 
