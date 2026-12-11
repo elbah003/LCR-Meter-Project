@@ -31,7 +31,19 @@ Ishaan Mehta · Ishaan Goyal · Mohamed Elbahrawy · Pops Anim
 
 The website shows the assembled enclosure with an LCD preview. Drag to rotate and scroll to zoom. Outside dimensions: **60.84 × 75.23 × 37.64 mm**.
 
-A separate part viewer shows the enclosure base, lid, and retainer. The full enclosure and revision 4 lid files are available to download.
+The updated press-fit lid mounts the LCD directly, without a separate retainer. The part viewer shows the base and current lid.
+
+[Current lid STL](enclosure/LCR_v3_cover_pressfit.stl) · [MK3S PLA print file](enclosure/LCR_v3_cover_pressfit_0.3mm_PLA_MK3S_31m.gcode)
+
+## Measurement results
+
+| Component | Nominal | Meter | Deviation |
+| --- | --- | --- | --- |
+| Resistor | 100 Ω | 98.94 Ω | 1.06% |
+| Capacitor | 100 nF | 105.3 nF | 5.30% |
+| Inductor | 100 mH | 101.4 mH | 1.40% |
+
+1 kHz, series mode, open-only calibration. Deviations are relative to nominal component values. [Measurement photos](site/assets/images/).
 
 ## Run the website locally
 

@@ -34,47 +34,24 @@
       "name": "Lid",
       "bounds": [
         [
-          -30.420000076293945,
-          30.420000076293945
+          -30.419998168945312,
+          30.419998168945312
         ],
         [
-          -37.6150016784668,
-          37.6150016784668
+          -37.61499786376953,
+          37.61499786376953
         ],
         [
-          32.14,
+          30.14,
           37.64
         ]
       ],
       "color": [
-        0.24,
-        0.31,
-        0.33
+        0.2,
+        0.65,
+        0.63
       ],
-      "triangles": 1854
-    },
-    {
-      "name": "Retainer",
-      "bounds": [
-        [
-          -27.5,
-          27.5
-        ],
-        [
-          -18.535430000000005,
-          20.0
-        ],
-        [
-          30.54,
-          32.14
-        ]
-      ],
-      "color": [
-        0.29,
-        0.34,
-        0.35
-      ],
-      "triangles": 1070
+      "triangles": 4128
     }
   ],
   "lcd": "Round LCD appearance added for the preview; no LCD CAD was supplied.",
@@ -85,14 +62,14 @@
       "bytes": 42821
     },
     {
-      "path": "enclosure/LCR_v3_all_parts.stl",
-      "sha256": "b5808d6fef1cc50c3c8e2431a51f167acd1b6145dca6856e17f5a941f76a8acd",
-      "bytes": 221884
+      "path": "enclosure/LCR_v3_cover_pressfit.stl",
+      "sha256": "1542490bf116df26c70a13e9d22c807e65f92b1a5a503a0cb3738274d3f9e54b",
+      "bytes": 206484
     },
     {
-      "path": "enclosure/LCR_v3_all_parts_MK3S_PLA.gcode",
-      "sha256": "864cfac36b401e82e5a0c4ad1415e058175f09ccf60f025053d87f718c607000",
-      "bytes": 2585337
+      "path": "enclosure/LCR_v3_cover_pressfit_0.3mm_PLA_MK3S_31m.gcode",
+      "sha256": "85f62b3b77796cb8e27f579979d70d9d0aac90f3f30be0d42a2922960dfa32e2",
+      "bytes": 657461
     }
   ]
 }

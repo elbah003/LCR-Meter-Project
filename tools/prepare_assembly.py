@@ -27,12 +27,18 @@ def bounds(values):
 def pack(values):
     return base64.b64encode(struct.pack('<%df' % len(values), *values)).decode()
 
-# Keep all three source parts in their separate print positions for inspection.
-part_colors = {'base': [0.16, 0.40, 0.35], 'lid': [0.32, 0.43, 0.46], 'retainer': [0.69, 0.42, 0.21]}
-print_parts = [dict(name=name.title(), positions=pack(values), bounds=bounds(values),
+# Current cover integrates the LCD mount; the separate retainer is no longer used.
+cover_source = ROOT / 'enclosure/LCR_v3_cover_pressfit.stl'
+raw = cover_source.read_bytes()
+count = struct.unpack_from('<I', raw, 80)[0]
+assert len(raw) == 84 + count * 50
+lid = [v for i in range(count) for v in struct.unpack_from('<9f', raw, 96 + i * 50)]
+current_meshes = {'Base': meshes['base'], 'Lid': lid}
+part_colors = {'Base': [0.18, 0.24, 0.26], 'Lid': [0.20, 0.65, 0.63]}
+print_parts = [dict(name=name, positions=pack(values), bounds=bounds(values),
                     color=part_colors[name], triangles=len(values)//9)
-               for name, values in meshes.items()]
-print_values = [v for values in meshes.values() for v in values]
+               for name, values in current_meshes.items()]
+print_values = [v for values in current_meshes.values() for v in values]
 (ROOT / 'site/assets/parts-data.json').write_text(json.dumps(
     dict(parts=print_parts, bounds=bounds(print_values), units='mm'), separators=(',', ':')))
 
@@ -40,9 +46,6 @@ base_box = bounds(meshes['base'])
 base_center = [(lo + hi) / 2 for lo, hi in base_box[:2]]
 base_height = base_box[2][1] - base_box[2][0]
 lid_top = base_height + 2.0
-original = json.loads((ROOT / 'site/assets/model-data.json').read_text())
-lid_bytes = base64.b64decode(original['parts'][0]['positions'])
-lid = list(struct.unpack('<%df' % (len(lid_bytes) // 4), lid_bytes))
 lid_box = bounds(lid)
 lid_center = [(lo + hi) / 2 for lo, hi in lid_box[:2]]
 assert all(abs((b[1]-b[0])-(l[1]-l[0])) < 0.001 for b, l in zip(base_box[:2], lid_box[:2]))
@@ -55,19 +58,17 @@ def transform(values, cx, cy, flip=False, top=0):
     return result
 
 # Lid print face becomes the outside face. The 2 mm plate seats on the base rim.
-# Retainer screw centers in the source are (104, 52.3) and (152, 52.3).
 parts = []
 for name, values, color in [
     ('Base', transform(meshes['base'], *base_center), [0.18, 0.24, 0.26]),
-    ('Lid', transform(lid, *lid_center, flip=True, top=lid_top), [0.24, 0.31, 0.33]),
-    ('Retainer', transform(meshes['retainer'], 128.0, 52.3, flip=True, top=lid_top-5.5), [0.29, 0.34, 0.35]),
+    ('Lid', transform(lid, *lid_center, flip=True, top=lid_top), [0.20, 0.65, 0.63]),
 ]:
     parts.append(dict(name=name, positions=pack(values), bounds=bounds(values), color=color, triangles=len(values)//9))
 combined = [v for p in parts for v in struct.unpack('<%df' % (len(base64.b64decode(p['positions']))//4), base64.b64decode(p['positions']))]
 data = dict(parts=parts, bounds=bounds(combined), lcd=dict(center=[0, 0, lid_top-0.94], radius=16.55, activeDiameter=32.512), units='mm')
 (ROOT / 'site/assets/assembly-data.json').write_text(json.dumps(data, separators=(',', ':')))
 sources = []
-for name in ['LCR_v3_all_parts_project.3mf', 'LCR_v3_all_parts.stl', 'LCR_v3_all_parts_MK3S_PLA.gcode']:
+for name in ['LCR_v3_all_parts_project.3mf', 'LCR_v3_cover_pressfit.stl', 'LCR_v3_cover_pressfit_0.3mm_PLA_MK3S_31m.gcode']:
     p = ROOT / 'enclosure' / name
     sources.append(dict(path='enclosure/'+name, sha256=hashlib.sha256(p.read_bytes()).hexdigest(), bytes=p.stat().st_size))
 summary = dict(dimensions=[round(hi-lo, 3) for lo, hi in data['bounds']], baseHeight=base_height, lidTop=lid_top, parts=[{k:v for k,v in p.items() if k!='positions'} for p in parts], lcd='Round LCD appearance added for the preview; no LCD CAD was supplied.', source_files=sources)

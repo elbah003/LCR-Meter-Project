@@ -19,7 +19,7 @@ assembly='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 (DIST/'assembly-viewer.html').write_text(assembly)
 (DIST/'hero-viewer.html').write_text(assembly)
 parts_data=(SITE/'assets/parts-data.json').read_text()
-parts_shell=assembly_shell.replace('Assembled LCR meter in 3D','All enclosure parts in 3D').replace('Full enclosure with round LCD.','Enclosure base, lid, and retainer.').replace('Interactive assembled LCR meter.','Interactive enclosure parts.').replace('Drag to rotate · scroll to zoom · LCD preview','Base · lid · retainer · drag to rotate · scroll to zoom')
+parts_shell=assembly_shell.replace('Assembled LCR meter in 3D','All enclosure parts in 3D').replace('Full enclosure with round LCD.','Enclosure base and press-fit lid.').replace('Interactive assembled LCR meter.','Interactive enclosure parts.').replace('Drag to rotate · scroll to zoom · LCD preview','Base · press-fit lid · drag to rotate · scroll to zoom')
 parts_viewer=assembly.replace('Assembled 3D model','All enclosure parts').replace(assembly_shell,parts_shell).replace(assembly_data,parts_data)
 (DIST/'viewer.html').write_text(parts_viewer)
 
@@ -27,7 +27,7 @@ parts_viewer=assembly.replace('Assembled 3D model','All enclosure parts').replac
 for name,folder in [('test-main.c','firmware/test/main.c'),('lcd-meter-main.c','firmware/lcd-meter/main.c'),('LCR_v4_lid_and_retainer.stl','enclosure/LCR_v4_lid_and_retainer.stl'),('LCR_v4_lid_and_retainer_MK3S_PLA.gcode','enclosure/LCR_v4_lid_and_retainer_MK3S_PLA.gcode')]:
     d=DIST/'downloads'/name;d.parent.mkdir(exist_ok=True);shutil.copyfile(ROOT/folder,d)
 shutil.copyfile(ROOT/'docs/artifact-manifest.json',DIST/'downloads/artifact-manifest.json')
-for name in ['LCR_v3_all_parts_project.3mf','LCR_v3_all_parts.stl','LCR_v3_all_parts_MK3S_PLA.gcode']:
+for name in ['LCR_v3_all_parts_project.3mf','LCR_v3_all_parts.stl','LCR_v3_all_parts_MK3S_PLA.gcode','LCR_v3_cover_pressfit.stl','LCR_v3_cover_pressfit_0.3mm_PLA_MK3S_31m.gcode']:
     shutil.copyfile(ROOT/'enclosure'/name,DIST/'downloads'/name)
 shutil.copyfile(SITE/'index.html',DIST/'index.html')
 shutil.copyfile(SITE/'style.css',DIST/'style.css')
